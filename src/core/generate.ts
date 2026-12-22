@@ -84,7 +84,13 @@ export function generatePuzzle(seed: number, size: Size): Puzzle {
     }
   }
   const shrines: Shrine[] = [];
-  const colorOrder = [0, 1, 2].sort(() => r() - 0.5);
+  // Fisher-Yates, not sort() with a random comparator: engines call the
+  // comparator a different number of times, which would desync the seed.
+  const colorOrder = [0, 1, 2];
+  for (let i = colorOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [colorOrder[i], colorOrder[j]] = [colorOrder[j], colorOrder[i]];
+  }
   while (shrines.length < s.shrines && bank.length > 0) {
     let best = -1;
     let bestD = -1;

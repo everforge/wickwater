@@ -12,7 +12,7 @@ let ada: TestUser;
 let bram: TestUser;
 let cleo: TestUser;
 
-const SEED = 13;
+const SEED = 12;
 const map = generatePuzzle(SEED, "small");
 const better = randomSearch(map, 80, 3);
 
